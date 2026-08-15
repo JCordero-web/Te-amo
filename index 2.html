@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Para Tita ❤️</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #ffd6e7, #fff0f6, #f8d7ff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .contenedor {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 45px;
+            border-radius: 30px;
+            max-width: 750px;
+            width: 90%;
+            margin: 30px;
+            box-shadow: 0 15px 40px rgba(233, 30, 99, 0.25);
+        }
+
+        h1 {
+            color: #e91e63;
+            font-size: clamp(32px, 5vw, 48px);
+            margin-bottom: 20px;
+        }
+
+        .mensaje-principal {
+            color: #555;
+            font-size: 20px;
+            line-height: 1.7;
+        }
+
+        button {
+            margin-top: 20px;
+            background: linear-gradient(135deg, #e91e63, #ff5c93);
+            color: white;
+            border: none;
+            padding: 17px 30px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(233, 30, 99, 0.3);
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.08);
+            box-shadow: 0 10px 25px rgba(233, 30, 99, 0.5);
+        }
+
+        /* SORPRESA */
+        #sorpresa {
+            display: none;
+            margin-top: 35px;
+            animation: aparecer 1s ease forwards;
+        }
+
+        .carta {
+            position: relative;
+            padding: 35px 25px;
+            background: linear-gradient(135deg, #fff5f8, #ffe3ee);
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(233, 30, 99, 0.2);
+            overflow: hidden;
+        }
+
+        .carta h2 {
+            color: #e91e63;
+            font-size: 30px;
+        }
+
+        .carta p {
+            color: #555;
+            font-size: 19px;
+            line-height: 1.8;
+        }
+
+        .final {
+            color: #e91e63 !important;
+            font-size: 23px !important;
+            font-weight: bold;
+            margin-top: 25px;
+        }
+
+        .corazon {
+            position: fixed;
+            bottom: -50px;
+            font-size: 30px;
+            animation: flotar 5s linear forwards;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes flotar {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .flores {
+            font-size: 35px;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .contenedor {
+                padding: 30px 20px;
+            }
+
+            .mensaje-principal,
+            .carta p {
+                font-size: 17px;
+            }
+
+            .carta {
+                padding: 25px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <div class="flores">🌸 💐 🌷 💐 🌸</div>
+
+        <h1>🌸 Feliz Día de la Madre 🌸</h1>
+
+        <p class="mensaje-principal">
+            Tita, gracias por estar siempre conmigo,
+            por apoyarme en cada momento y por todo el amor que me das.
+            <br><br>
+            ❤️ Te quiero muchísimo ❤️
+        </p>
+
+        <button id="botonSorpresa" onclick="mostrarSorpresa()">
+            💖 Presiona aquí para una sorpresa 💖
+        </button>
+
+        <div id="sorpresa">
+
+            <div class="carta">
+
+                <div class="flores">🌷 💖 🌸 💖 🌷</div>
+
+                <h2>✨ Una sorpresa para vos ✨</h2>
+
+                <p>
+                    Quiero que sepas eres una persona muy importante
+                    en mi vida, ya sea como abuela o como mamá. ❤️
+                    <br><br>
+
+                    Gracias por cada abrazo, cada consejo, cada momento
+                    y por estar conmigo incluso cuando las cosas no son fáciles.
+                    <br><br>
+
+                    Gracias por hacerme sentir querido, por cuidarme
+                    y por darme tanto amor.
+                    <br><br>
+
+                    Puede que no siempre encuentre las palabras perfectas
+                    para decirte cuánto significas para mí, pero quiero
+                    que nunca olvides algo...
+                </p>
+
+                <p class="final">
+                    💖 ¡Eres la mejor abuela y mamá y siempre tendrás un lugar enorme
+                    en mi corazón! 💖
+                    <br><br>
+                    🌹 Te amo muchísimo, Tita 🌹
+                </p>
+
+                <div class="flores">❤️ 🌸 💐 🌷 💖 🌷 💐 🌸 ❤️</div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        function mostrarSorpresa() {
+
+            const sorpresa = document.getElementById("sorpresa");
+            const boton = document.getElementById("botonSorpresa");
+
+            sorpresa.style.display = "block";
+
+            boton.innerHTML = "💖 ¡Sorpresa descubierta! 💖";
+            boton.disabled = true;
+
+            for (let i = 0; i < 30; i++) {
+                crearCorazon();
+            }
+        }
+
+        function crearCorazon() {
+
+            const corazon = document.createElement("div");
+
+            corazon.classList.add("corazon");
+
+            const corazones = ["❤️", "💖", "💕", "💗", "🌸", "🌹"];
+
+            corazon.innerHTML =
+                corazones[Math.floor(Math.random() * corazones.length)];
+
+            corazon.style.left = Math.random() * 100 + "vw";
+
+            corazon.style.animationDuration =
+                (3 + Math.random() * 3) + "s";
+
+            document.body.appendChild(corazon);
+
+            setTimeout(() => {
+                corazon.remove();
+            }, 6000);
+        }
+    </script>
+
+</body>
+</html>
